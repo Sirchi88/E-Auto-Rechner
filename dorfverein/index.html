@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Vom Hinterhof zum Weltklub</title>
+<meta name="claude:search" content="Aufbauspiel im Comic-Stickerstil: Man gründet einen eigenen Fußballverein, baut Bratwurststand, Parkplatz und Tribüne sichtbar aus, sammelt Spieler im Stickeralbum und steigt durch 14 Ligen auf. Idle-Tycoon, Fußballmanager light, 3D-Handyspiel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="stil.css"></head><body>
+<canvas id="cv" aria-label="Vereinsgelände in 3D. Ziehen verschiebt, zwei Finger zoomen."></canvas>
+<div id="bubs"></div><div id="pops" aria-hidden="true"></div>
+<div class="hud"><button class="who" id="who" aria-label="Verein bearbeiten"><span id="cr"></span><span class="wt"><b id="nm"></b><span id="li"></span></span></button>
+<div class="st m"><svg viewBox="0 0 24 24"><path d="M12 1a11 11 0 100 22 11 11 0 000-22zm4 7.5h-4.600c-1 0-1.900.6-2.200 1.500H14v2H8.900v1H14v2H9.200c.4.900 1.200 1.500 2.200 1.500H16V19h-4.600a5 5 0 01-4.700-4H5v-2h1.500v-1H5v-2h1.700a5 5 0 014.700-4H16z"/></svg><span><b id="mo"></b><small id="ra"></small></span></div>
+<div class="st h"><svg viewBox="0 0 24 24"><path d="M12 21C3 14 1 10.500 1 7.500A5.500 5.500 0 0112 5a5.500 5.500 0 0111 2.500C23 10.500 21 14 12 21z"/></svg><b id="he"></b></div></div>
+<nav id="nav" aria-label="Spielmenü"></nav>
+<button id="tip"></button>
+<section id="pan" class="off" aria-labelledby="pt"><header><h2 id="pt"></h2><button class="x" id="cl" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M5 2l7 7 7-7 3 3-7 7 7 7-3 3-7-7-7 7-3-3 7-7-7-7z"/></svg></button></header><div id="body"></div></section>
+<div id="ma" hidden></div><div id="to" role="status"></div>
+<div id="mod" hidden><div id="mb" role="dialog" aria-modal="true"></div></div>
+<p id="load">Der Platzwart kreidet noch die Linien …</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script><script src="logic.js"></script><script src="bau.js"></script><script src="stufen.js"></script><script src="welt.js"></script><script src="spiel.js"></script>
+</body></html>
