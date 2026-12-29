@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Tukan-Fahrt</title>
+<meta name="claude:search" content="Weihnachtliches 3D-Fahrspiel für kleine Kinder. Ein Tukan sitzt auf einem kleinen Elektroauto und fährt durch ein verschneites Lebkuchendorf. Mit zwei sehr großen Tasten lenkt man nach links und rechts, sammelt Äpfel und Sterne und weicht später Schneemännern aus. Sechs Level, Querformat, für Handy und Tablet, ähnlich einem einfachen Endless Runner.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap">
+<style>
+:root{--r:#d5305a;--rd:#9c1c3e;--k:#8a4a20;--l:env(safe-area-inset-left,0px);--R:env(safe-area-inset-right,0px);--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;margin:0;overflow:hidden;background:#f79ab4;color:#5a2c12;color-scheme:light;font:700 18px/1.25 "Baloo 2",ui-rounded,system-ui,sans-serif;overscroll-behavior:none;touch-action:none}
+canvas,#pad,.sc{position:fixed;inset:0;width:100%;height:100%}canvas{display:block}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:5px solid #ffe27a;outline-offset:3px}
+svg{display:block}
+.st{position:absolute;bottom:calc(4vmin + var(--b));width:clamp(120px,34vmin,250px);aspect-ratio:1;border-radius:50%;background:var(--r);border:clamp(6px,1.3vmin,10px) solid #fff;box-shadow:0 8px 0 #7a1531aa;display:grid;place-items:center;pointer-events:none}
+.st svg{width:56%}.st.on{transform:translateY(7px) scale(.96);box-shadow:0 1px 0 #7a1531aa;background:#f0587d}
+#L{left:calc(4vmin + var(--l))}#Rr{right:calc(4vmin + var(--R))}
+#hud{position:fixed;top:calc(10px + var(--t));left:calc(14px + var(--l));right:calc(14px + var(--R));display:flex;align-items:center;gap:10px;pointer-events:none}
+.pill{height:54px;border-radius:27px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 18px 0 10px;font-size:28px;font-weight:800;box-shadow:0 4px 0 #0002;font-variant-numeric:tabular-nums}.pill svg{width:36px}.pop{animation:pop .3s}
+@keyframes pop{40%{transform:scale(1.22)}}
+#bar{flex:1;height:18px;border-radius:9px;background:#fff;margin:0 14px;position:relative;box-shadow:0 4px 0 #0002;min-width:40px}
+#fill{height:100%;border-radius:9px;width:0;background:repeating-linear-gradient(120deg,var(--r) 0 12px,#ff9db5 12px 24px)}
+#bird{position:absolute;top:50%;left:0;width:44px;margin:-23px 0 0 -22px}
+.ic{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;pointer-events:auto;box-shadow:0 4px 0 #0002;padding:0;flex:none}.ic svg{width:30px}
+.sc{display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,3vmin,24px);padding:calc(12px + var(--t)) calc(4vw + var(--R)) calc(12px + var(--b)) calc(4vw + var(--l))}
+#menu{align-items:flex-start}
+h1{margin:0;color:#fff;font-size:clamp(40px,13vmin,104px);line-height:.95;text-shadow:0 .05em 0 var(--rd),0 .09em 0 #0003}
+.go{background:var(--r);color:#fff;border-radius:99px;border:6px solid #fff;font-size:clamp(26px,7vmin,48px);font-weight:800;padding:.18em .9em .18em .6em;display:flex;align-items:center;gap:.35em;box-shadow:0 7px 0 #7a1531aa}
+.go svg{width:1.2em}.go:active,.lv:active{transform:translateY(5px)}
+#lvs{display:grid;grid-template-columns:repeat(6,auto);gap:clamp(6px,1.6vmin,14px)}
+.lv{width:clamp(48px,15vmin,96px);aspect-ratio:1;border-radius:28%;background:#a9622f;color:#fff;border:4px dashed #fff;font-size:clamp(22px,7vmin,44px);font-weight:800;padding:0;box-shadow:0 6px 0 #5a2c12aa;position:relative}
+.lv svg{position:absolute;right:-9px;top:-11px;width:44%}
+#win,#pause{align-items:flex-end}#pause,#turn{align-items:center;background:#5a2c12a8}
+.card{background:#fff;border-radius:36px;padding:clamp(12px,4vmin,32px) clamp(18px,5vmin,44px);display:grid;gap:clamp(8px,2.6vmin,20px);justify-items:center;text-align:center;box-shadow:0 9px 0 #0002;max-width:min(92vw,460px)}
+.card h2{margin:0;font-size:clamp(28px,8vmin,50px);line-height:1;color:var(--r)}.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.sum{font-size:clamp(24px,6vmin,38px);font-weight:800;display:flex;align-items:center;gap:8px}.sum svg{width:1.3em}
+.sec{background:#f6dfc6;border-radius:99px;padding:.5em 1.1em;font-size:20px;min-height:52px}
+#turn{color:#fff;text-align:center;font-size:26px;z-index:5}#turn svg{width:130px;animation:tilt 2.2s infinite}@keyframes tilt{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+#name{position:fixed;top:24%;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:clamp(34px,11vmin,84px);line-height:1;text-shadow:0 .06em 0 var(--rd);pointer-events:none;opacity:0}
+#name.show{animation:nm 2.6s}@keyframes nm{0%{opacity:0;transform:scale(.6)}15%,75%{opacity:1;transform:none}100%{opacity:0}}
+@media(orientation:portrait){#lvs{grid-template-columns:repeat(3,auto)}#menu{justify-content:flex-start;padding-top:9vh}#win{align-items:center;justify-content:flex-end}#hud{flex-wrap:wrap}#bar{order:9;flex:1 0 80%}#hud .sp{flex:1}}
+@media(max-width:560px) and (orientation:landscape){.pill{font-size:22px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){#turn svg,.pop{animation:none}}
+</style></head><body>
+<div id="load" class="sc" style="align-items:center;color:#fff;font-size:28px">Das Dorf wird gebacken …</div>
+<div id="pad" hidden><div class="st" id="L"><svg viewBox="0 0 100 100"><path d="M66 18L24 50l42 32z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/></svg></div><div class="st" id="Rr"><svg viewBox="0 0 100 100"><path d="M34 18l42 32-42 32z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/></svg></div></div>
+<div id="hud" hidden>
+<div class="pill" id="pa" aria-label="Äpfel"><svg viewBox="0 0 48 48"><use href="#apple"/></svg><span id="na">0</span></div>
+<div class="pill" id="ps" aria-label="Sterne"><svg viewBox="0 0 48 48"><use href="#star"/></svg><span id="ns">0</span></div>
+<div id="bar"><div id="fill"></div><svg id="bird" viewBox="0 0 48 48"><circle cx="20" cy="26" r="15" fill="#1a1d29"/><path d="M30 17c12-2 18 6 16 15-4-4-9-4-16-3z" fill="#ff8a1f"/><circle cx="24" cy="22" r="6" fill="#38b0e8"/><circle cx="25" cy="22" r="3" fill="#111"/><path d="M6 17c2-12 20-14 26-3z" fill="#e2262f"/><circle cx="6" cy="17" r="4" fill="#fff"/></svg></div>
+<button class="ic" id="snd" aria-label="Ton an oder aus"></button>
+<button class="ic" id="pz" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16" stroke="#5a2c12" stroke-width="5" stroke-linecap="round"/></svg></button></div>
+<div id="name"></div>
+<div id="menu" class="sc" hidden><h1>Tukan-<br>Fahrt</h1><button class="go" id="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>Los!</button><div id="lvs"></div></div>
+<div id="win" class="sc" hidden><div class="card"><h2>Geschafft!</h2><div class="row"><div class="sum"><svg viewBox="0 0 48 48"><use href="#apple"/></svg><span id="wa"></span></div><div class="sum"><svg viewBox="0 0 48 48"><use href="#star"/></svg><span id="ws"></span></div></div><div class="sum"><span id="wp"></span>&nbsp;Punkte</div><button class="go" id="next"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>Weiter</button><div class="row"><button class="sec" id="again">Nochmal</button><button class="sec" id="home2">Alle Level</button></div></div></div>
+<div id="pause" class="sc" hidden><div class="card"><h2>Pause</h2><button class="go" id="res"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>Weiter</button><button class="sec" id="home">Alle Level</button></div></div>
+<div id="turn" class="sc" hidden><svg viewBox="0 0 100 100"><rect x="28" y="8" width="44" height="84" rx="9" fill="#fff"/><rect x="33" y="17" width="34" height="62" rx="3" fill="#f79ab4"/></svg>Bitte das Gerät quer drehen<button class="sec" id="any" style="color:#5a2c12">Trotzdem so spielen</button></div>
+<svg width="0" height="0" style="position:absolute"><defs><g id="apple"><path d="M24 14c-6-5-18-3-18 10 0 10 7 19 13 19 3 0 3-1 5-1s2 1 5 1c6 0 13-9 13-19 0-13-12-15-18-10z" fill="#e3222b"/><path d="M24 14c0-5 2-9 7-10 0 5-2 9-7 10z" fill="#58b14a"/></g><path id="star" d="M24 5l6 12 13 2-9 10 2 13-12-6-12 6 2-13-9-10 13-2z" fill="#ffc928" stroke="#ffb000" stroke-width="3" stroke-linejoin="round"/></defs></svg>
+<script src="lib/three.js"></script><script src="modelle.js"></script><script src="ton.js"></script><script src="spiel.js"></script>
+</body></html>
