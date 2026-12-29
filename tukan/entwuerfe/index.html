@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Tukan-Fahrt Entwürfe</title>
+<meta name="claude:search" content="Sechs bebilderte Stilvorschläge für ein weihnachtliches 3D-Kinderspiel: Ein Tukan sitzt auf einem kleinen Elektroauto und fährt durch ein verschneites Schweizer Dorf. Zum Vergleichen und Auswählen, mit großen Szenenbildern auf rotem Grund.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#a81c28;color:#fff;color-scheme:dark;font:500 17px/1.5 "Baloo 2",ui-rounded,system-ui,sans-serif}
+header,main,footer{max-width:1240px;margin:auto;padding:clamp(24px,4vw,48px) max(16px,4vw)}
+header{padding-bottom:0}h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px}h2{font-size:28px;line-height:1.1;margin:16px 0 6px}
+p{margin:0 0 8px;max-width:66ch}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:40px 32px}
+img{display:block;width:100%;height:auto;border-radius:22px}
+footer{border-top:2px solid #ffffff55;padding-bottom:64px}
+</style></head><body>
+<header><h1>Sechs Welten für die Tukan-Fahrt</h1><p>Steuerung und Ablauf bleiben überall gleich: links, rechts, Äpfel und Sterne sammeln. Wähle, welche Welt dir am besten gefällt.</p></header>
+<main id="list"></main>
+<footer><h2>Meine Empfehlung: 1 als Basis, dazu 6 und 2</h2><p>Die Kinder starten am hellen Tag im Spielzeugdorf, fahren später ins Alpenglühen und erreichen zum Schluss den Heiligabend mit leuchtenden Fenstern. So sieht jedes Level neu aus, und das Spiel bleibt trotzdem aus einem Guss.</p><p>Die Bilder sind Standbilder aus einer 3D-Testszene, noch kein spielbares Spiel.</p></footer>
+<script>{
+const d=[
+["Spielzeugdorf am Tag","Bunte Chalets wie aus Holz geschnitzt, viel Licht, klare Farben.","Äpfel und Hindernisse sind sehr gut zu erkennen. Am besten für die Kleinsten."],
+["Heiligabend","Tiefblaue Nacht, Mondschein, warme Fenster und Lichterketten.","Die stärkste Weihnachtsstimmung. Für ganz kleine Kinder etwas dunkler."],
+["Scherenschnitt","Rot, Weiß und Tannengrün, inspiriert vom Schweizer Papierschnitt.","Sieht am eigenständigsten aus, wie ein Bilderbuch. Dafür weniger plastisch."],
+["Kleiner Winterplanet","Das Dorf liegt auf einer Kugel und dreht sich unter dem Auto weg.","Verspielt und lustig. Man sieht weniger weit voraus, also fahren wir langsamer."],
+["Lebkuchendorf","Lebkuchenhäuser mit Zuckerguss, Zuckerstangen und Bonbons am Weg.","Sehr süß und märchenhaft. Das alte Schweizer Dorf tritt etwas zurück."],
+["Alpenglühen","Kantiger Stil, violette Schatten und Berggipfel im Abendrot.","Die schönste Bergstimmung. Wirkt etwas erwachsener als die anderen."]];
+document.getElementById('list').innerHTML=d.map(([t,a,b],i)=>`<section><img src="s${i+1}.jpg" width="1280" height="640" alt="Szenenbild ${t}: Tukan auf kleinem Auto im verschneiten Dorf"><h2>${i+1}. ${t}</h2><p>${a}</p><p>${b}</p></section>`).join('');
+}</script></body></html>
