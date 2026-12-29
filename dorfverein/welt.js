@@ -73,9 +73,9 @@ function size(w,h){W=w;H=h;ren.setPixelRatio(Math.min(2,devicePixelRatio||1));re
 function look(){const k=calm?1:.11;for(const a of['x','z','w','off','ya','pi'])K[a]+=(K['t'+a]-K[a])*k;const h=K.w*H/W;cam.left=-K.w/2;cam.right=K.w/2;cam.top=h/2-K.off*h;cam.bottom=-h/2-K.off*h;const YAW=K.ya,PIT=K.pi;cam.position.set(K.x+Math.sin(YAW)*Math.cos(PIT)*130,Math.sin(PIT)*130,K.z+Math.cos(YAW)*Math.cos(PIT)*130);cam.lookAt(K.x,0,K.z);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
 function proj(id){const m=MARK[id];let y=m[1];if(!['park','rasen','trib','kasse'].includes(id))y=lv[id]<1?2.2:lv[id]<13?4.3:lv[id]<21?5.4:8;v3.set(m[0],y,m[2]).project(cam);return[(v3.x+1)/2*W,(1-v3.y)/2*H]}
 function nacht(n){amb.intensity=n?.5:.74;amb.color.set(n?0x9fb4e0:0xffffff);sun.intensity=n?.16:.36;flut.intensity=n?.75:0;const c=new T.Color(BODEN[ven]);if(n)c.multiply(new T.Color(.42,.47,.72));sc.background=c}
-function match(on,abend,gc){K.tya=(on?18:40)*D2;K.tpi=(on?60:38)*D2;if(on){spiel={g:null};if(gc)gast(gc);nacht(abend)}else{spiel=null;nacht(false)}}
+function match(on,gc){if(on){spiel={g:null};if(gc)gast(gc)}else spiel=null}
 function gast(c){const i=17;pools[i].kill();pools[i]=new Pool(manGeo(c,'ply',9),8)}
-function tor(s){if(spiel)spiel.g={s,t:0};if(s>0){cheer=3;setTimeout(party,500)}}
+function tor(s){if(spiel)spiel.g={s,t:0};if(s>0){cheer=3;setTimeout(party,250)}}
 const cg=new T.BoxGeometry(.3,.05,.4);function party(){if(calm)return;for(let i=0;i<80;i++){const m=new T.Mesh(cg,new T.MeshBasicMaterial({color:[club.a,0xfff6dc,0xf2b705][i%3]}));m.position.set(Math.random()*18-9,4+Math.random()*4,PZ-6+Math.random()*10);m.userData.v=[Math.random()*6-3,5+Math.random()*6,Math.random()*6-1];sc.add(m);conf.push(m)}cheer=3}
 function frame(now){const t=now/1000,dt=Math.max(0,Math.min(.05,t-last));last=t;cheer=Math.max(0,cheer-dt);look();pools.forEach(p=>p.begin());
  fansN(flow.n);
@@ -83,7 +83,7 @@ function frame(now){const t=now/1000,dt=Math.max(0,Math.min(.05,t-last));last=t;
  if(flow.eng==='kasse')for(let i=0;i<9;i++)pools[i%8].put(-1.4+Math.sin(i*2.2)*.35,cheer?.2:0,9.4+i*.72,Math.PI,.95,Math.sin(t*2+i)*.05);
  for(const c of crowd){if(c.q>(spiel?.98:flow.fill))continue;const e=cheer?Math.abs(Math.sin(t*10+c.h))*.7:Math.abs(Math.sin(t*(spiel?5:2.2)+c.h))*(spiel?.16:.06);pools[c.p].put(c.x,c.y+e,c.z,c.r,.92)}
  let bx=Math.sin(t*.7)*6,bz=Math.sin(t*1.13)*4,by=.3+Math.abs(Math.sin(t*2.6))*.7;
- if(spiel&&spiel.g){const g=spiel.g;g.t+=dt;if(g.t<.6){const k=g.t/.6;bx=g.s*(3+5.4*k);bz=Math.sin(k*3)*1.2;by=.3+Math.sin(k*3.1)*1.2}else{bx=g.s*8.4;bz=.4;by=.28}if(g.t>2.2)spiel.g=null}
+ if(spiel&&spiel.g){const g=spiel.g;g.t+=dt;if(g.t<.3){const k=g.t/.3;bx=g.s*(3+5.4*k);bz=Math.sin(k*3)*1.2;by=.3+Math.sin(k*3.1)*1.2}else{bx=g.s*8.4;bz=.4;by=.28}if(g.t>.7)spiel.g=null}
  if(ball){ball.position.set(bx,by,bz+PZ);ball.rotation.x=t*5;ball.rotation.z=t*3}
  for(const p of plys){const tx=p.x*(p.z||Math.abs(p.x)<6?1:1)+(bx-p.x)*(Math.abs(p.x)>6?.05:.42)+Math.sin(t+p.h)*.5,tz=p.z+(bz-p.z)*.4+Math.cos(t*.9+p.h)*.5;p.px+=(tx-p.px)*dt*2;p.pz+=(tz-p.pz)*dt*2;const cel=cheer&&p.t===0;pools[16+p.t].put(p.px,Math.abs(Math.sin(t*(cel?11:9)+p.h))*(cel?.7:.12),p.pz+PZ,Math.atan2(bx-p.px,bz-p.pz),1,Math.sin(t*9+p.h)*.09)}
  pools.forEach(p=>p.end());
@@ -91,4 +91,4 @@ function frame(now){const t=now/1000,dt=Math.max(0,Math.min(.05,t-last));last=t;
  for(const k in st){const g=st[k];if(g.userData.pop>0){g.userData.pop=Math.max(0,g.userData.pop-dt*2.2);const w=Math.sin(g.userData.pop*Math.PI*2)*.09*g.userData.pop;g.scale.set(1-w,1+w*2,1-w)}else g.scale.set(1,1,1)}
  for(let i=conf.length;i--;){const m=conf[i],v=m.userData.v;v[1]-=dt*10;m.position.x+=v[0]*dt;m.position.y+=v[1]*dt;m.position.z+=v[2]*dt;m.rotation.x+=dt*8;m.rotation.y+=dt*5;if(m.position.y<0){sc.remove(m);m.material.dispose();conf.splice(i,1)}}
  ren.render(sc,cam)}
-return{init,alles,station,umgebung,people,focus,home,size,frame,proj,match,tor,party,POS,setFlow:f=>flow=f,pop:f=>onPop=f,info:()=>ren.info.render,K,get W(){return W}}})();
+return{init,alles,station,umgebung,people,focus,home,size,frame,proj,match,nacht,tor,party,POS,setFlow:f=>flow=f,pop:f=>onPop=f,info:()=>ren.info.render,K,get W(){return W}}})();
