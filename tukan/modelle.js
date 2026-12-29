@@ -140,9 +140,9 @@ function stange(q) {
   return bake(g);
 }
 function lichterkette() {
-  const g = new T.Group(), c = new T.QuadraticBezierCurve3(new T.Vector3(-5.8, 9.2, 0), new T.Vector3(0, 7.4, 0), new T.Vector3(5.8, 9.2, 0));
+  const g = new T.Group(), c = new T.QuadraticBezierCurve3(new T.Vector3(-6.9, 9.6, 0), new T.Vector3(0, 7.8, 0), new T.Vector3(6.9, 9.6, 0));
   P(new T.TubeGeometry(c, 24, .03, 4), '#7d4321', 0, 0, 0, g);
-  for (const x of [-5.8, 5.8]) P(new T.CylinderGeometry(.09, .12, 9.3, 8), '#7d4321', x, 4.65, 0, g);
+  for (const x of [-6.9, 6.9]) P(new T.CylinderGeometry(.09, .12, 9.7, 8), '#7d4321', x, 4.85, 0, g);
   for (let i = 1; i < 16; i++) { const p = c.getPoint(i / 16); P(ball(.19, 8, 6), LICHT[i % 4], p.x, p.y - .13, 0, g, 'glow'); }
   return bake(g);
 }
@@ -187,10 +187,10 @@ function schneekugel() { const g = new T.Group(); P(new T.IcosahedronGeometry(.8
 
 function ziel() {
   const g = new T.Group();
-  for (const q of [-1, 1]) { P(streifen([[q * 4.3, 0, 0], [q * 4.3, 3, 0], [q * 4.1, 5, 0], [q * 2.4, 6.3, 0], [0, 6.7, 0]], .34, 70, 12), '', 0, 0, 0, g, 'gloss'); P(ball(.7, 16, 10), SNOW, q * 4.3, .15, 0, g); }
+  for (const q of [-1, 1]) { P(streifen([[q * 5.4, 0, 0], [q * 5.4, 3, 0], [q * 5.1, 5, 0], [q * 3, 6.3, 0], [0, 6.7, 0]], .34, 70, 12), '', 0, 0, 0, g, 'gloss'); P(ball(.7, 16, 10), SNOW, q * 5.4, .15, 0, g); }
   P(sternGeo(1.1), '#ffc928', 0, 7.2, 0, g, 'glow');
-  for (let i = 0; i < 9; i++) { const a = i / 8 * Math.PI; P(ball(.24), BUNT[i % 4], Math.cos(a) * 4, 2.8 + Math.sin(a) * 3.2, .35, g, 'gloss'); }
-  for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) P(box(.55, .03, .55), (i + j) % 2 ? '#e4385f' : '#fff', -3.03 + i * .55, .06, j * .55, g);
+  for (let i = 0; i < 9; i++) { const a = i / 8 * Math.PI; P(ball(.24), BUNT[i % 4], Math.cos(a) * 5, 2.8 + Math.sin(a) * 3.2, .35, g, 'gloss'); }
+  for (let i = 0; i < 16; i++) for (let j = 0; j < 2; j++) P(box(.55, .03, .55), (i + j) % 2 ? '#e4385f' : '#fff', -4.13 + i * .55, .06, j * .55, g);
   return bake(g);
 }
 

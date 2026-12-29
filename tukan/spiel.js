@@ -25,7 +25,7 @@ Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 26, bottom: -26, n
 const cv = document.createElement('canvas'); cv.width = 256; cv.height = 512; const cx = cv.getContext('2d'), skyT = new T.CanvasTexture(cv); skyT.colorSpace = T.SRGBColorSpace; S.background = skyT;
 const grund = (geo, c) => { const k = new T.Mesh(geo, bent(new T.MeshStandardMaterial({ color: c, roughness: .9 }))); k.receiveShadow = true; k.frustumCulled = false; S.add(k); return k; };
 { const g = new T.PlaneGeometry(170, 150, 68, 60); g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = Math.abs(p.getX(i)); p.setY(i, x > 5 ? Math.min(1, (x - 5) / 5) * .15 + Math.max(0, x - 15) * .24 : 0); } g.computeVertexNormals(); grund(g, SNOW).position.set(0, -.03, -35); }
-grund(new T.PlaneGeometry(6.8, 150, 1, 75).rotateX(-Math.PI / 2), '#f0c796').position.set(0, .02, -35);
+grund(new T.PlaneGeometry(9, 150, 1, 75).rotateX(-Math.PI / 2), '#f0c796').position.set(0, .02, -35);
 const bergMat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, fog: false });
 for (const [x, z, h, w] of [[-66, -128, 44, 34], [-30, -140, 54, 32], [12, -150, 66, 36], [50, -138, 48, 32], [88, -128, 42, 34], [-100, -125, 46, 34]]) {
   const prof = t => w * (1 - t) ** 1.25 + 3.2 * Math.sin(t * Math.PI);
@@ -46,12 +46,12 @@ const setz = (o, x, z, ry = 0, y = 0) => { o.position.set(x, y, z); o.rotation.y
   const H = [haus('#a9622f'), haus('#b87037', 4.6), haus('#96532a', 3.9)], K = kirche(), B = [baum(2.7), baum(3.3), baum(4)], ST = [stange(-1), stange(1)].map((s, i) => { const h = new T.Mesh(new T.PlaneGeometry(4.6, 4.6), hofMat); h.position.set(i ? -1.05 : 1.05, 2.25, .3); s.add(h); return s; }), LK = lichterkette();
   for (let i = 0; i < 14; i++) {
     const z = VORN - i * ROW;
-    if (i === 8) { const k = setz(K, -9.4, z, .5); k.scale.setScalar(1.05); } else setz(H[i % 3].clone(), -8.7, z, Math.PI / 2 - .72);
-    setz(H[(i + 1) % 3].clone(), 8.7, z - 4, .72 - Math.PI / 2);
-    setz(B[i % 3].clone(), -5.4, z - 4.3, i); setz(B[(i + 1) % 3].clone(), 5.5, z, i * 2);
-    setz(B[(i + 2) % 3].clone(), (i % 2 ? 13.5 : -13.5), z - 2, i, .1);
-    if (i % 2) setz(H[i % 3].clone(), i % 4 === 1 ? 17 : -17, z, i % 4 === 1 ? -.9 : .9, .6).traverse(o => o.castShadow = false);
-    setz(ST[0].clone(), -4.4, z - 2.4); setz(ST[1].clone(), 4.4, z - 6.4);
+    if (i === 8) { const k = setz(K, -10.5, z, .5); k.scale.setScalar(1.05); } else setz(H[i % 3].clone(), -9.8, z, Math.PI / 2 - .72);
+    setz(H[(i + 1) % 3].clone(), 9.8, z - 4, .72 - Math.PI / 2);
+    setz(B[i % 3].clone(), -6.5, z - 4.3, i); setz(B[(i + 1) % 3].clone(), 6.6, z, i * 2);
+    setz(B[(i + 2) % 3].clone(), (i % 2 ? 14.6 : -14.6), z - 2, i, .1);
+    if (i % 2) setz(H[i % 3].clone(), i % 4 === 1 ? 18.2 : -18.2, z, i % 4 === 1 ? -.9 : .9, .6).traverse(o => o.castShadow = false);
+    setz(ST[0].clone(), -5.5, z - 2.4); setz(ST[1].clone(), 5.5, z - 6.4);
     if (i % 3 === 1) setz(LK.clone(), 0, z - 5.4);
   }
 }
@@ -59,8 +59,8 @@ const setz = (o, x, z, ry = 0, y = 0) => { o.position.set(x, y, z); o.rotation.y
 const band = [], wald = [];
 {
   const g = new T.Group();
-  for (let i = 0; i < 12; i++) for (const q of [-1, 1]) { const z = -i * 17 / 12; P(ball(.62, 12, 8), SNOW, q * 3.75, 0, z, g).scale.set(.8, .6 + rnd() * .22, 1.35); if (i % 2) P(ball(.2, 10, 8), BUNT[Math.floor(rnd() * 4)], q * 3.12, .1, z, g, 'gloss'); }
-  for (let i = 0; i < 6; i++) for (const x of [-1.1, 1.1]) P(box(.14, .02, 1.3), '#fff', x, .04, -i * 17 / 6, g);
+  for (let i = 0; i < 12; i++) for (const q of [-1, 1]) { const z = -i * 17 / 12; P(ball(.62, 12, 8), SNOW, q * 4.85, 0, z, g).scale.set(.8, .6 + rnd() * .22, 1.35); if (i % 2) P(ball(.2, 10, 8), BUNT[Math.floor(rnd() * 4)], q * 4.2, .1, z, g, 'gloss'); }
+  for (let i = 0; i < 6; i++) for (const x of [-1.45, 1.45]) P(box(.14, .02, 1.3), '#fff', x, .04, -i * 17 / 6, g);
   const b = bake(g); for (let i = 0; i < 7; i++) { const k = b.clone(); S.add(k); band.push(k); }
   const w = waldBaum().children[0], n = 46, d = new T.Object3D();
   for (let j = 0; j < 2; j++) { const im = new T.InstancedMesh(w.geometry, w.material, n); seed = 99; for (let i = 0; i < n; i++) { const x = 21 + rnd() * 32; d.position.set(i % 2 ? x : -x, (x - 15) * .24, -rnd() * 68); d.scale.setScalar(.9 + rnd() * .9); d.rotation.y = rnd() * 6; d.updateMatrix(); im.setMatrixAt(i, d.matrix); } im.frustumCulled = false; S.add(im); wald.push(im); }
@@ -79,7 +79,7 @@ for (let i = 0; i < NF; i++) funk.setColorAt(i, new T.Color('#fff')); S.add(funk
 function spruh(x, y, z, n, cols, kraft = 4) { for (let i = 0; i < n; i++) { const k = fi++ % NF, a = Math.random() * 6.28, r = Math.random() * kraft; fd[k] = { t: 1, x, y, z, vx: Math.cos(a) * r, vy: 2 + Math.random() * kraft, vz: Math.sin(a) * r }; funk.setColorAt(k, new T.Color(cols[i % cols.length])); } funk.instanceColor.needsUpdate = true; }
 
 // ---------- Held ----------
-const car = auto(), tuk = tukan(), held = new T.Group(); held.rotation.order = 'YXZ'; tuk.g.position.set(0, 1.86, .1); tuk.g.scale.setScalar(1.12); held.add(car.g, tuk.g); S.add(held);
+const car = auto(), tuk = tukan(), held = new T.Group(); held.rotation.order = 'YXZ'; tuk.g.position.set(0, 1.86, .1); tuk.g.scale.setScalar(1.12); held.add(car.g, tuk.g); held.scale.setScalar(.76); S.add(held);
 const VORLAGE = { a: apfel(), t: stern(), s: schneemann(), k: schneekugel(), l: lebkuchenmann(), z: ziel() };
 
 // ---------- Zustand ----------
@@ -95,17 +95,18 @@ function farben(i) {
   const [sc, si] = l.sun || ['#fff0dc', 1.8], [h1, h2, hi] = l.hemi || ['#fff6f9', '#efc3ba', 1.95]; sun.color.set(sc); sun.intensity = si; hemi.color.set(h1); hemi.groundColor.set(h2); hemi.intensity = hi;
   bergMat.color.set(l.sky[1]).lerp(new T.Color('#fff'), .35); flocken.material.opacity = l.nacht ? .8 : .95;
 }
+const BAHN = 2.7, RAND = 3.3; // Abstand der Spuren, äusserster Fahrweg
 function strecke(i) { // Reihen von Äpfeln, Sternen und Hindernissen. Es bleibt immer mindestens eine ganze Spur frei.
   const l = LEVEL[i]; seed = 1000 + i * 77 + 1; for (const o of items) S.remove(o.m); items = [];
   const add = (art, X, s, extra) => { const m = VORLAGE[art].clone(); m.visible = false; S.add(m); items.push({ art, x: X, x0: X, s, m, ...extra }); };
   let spur = 0, n = 0;
   for (let s = 34; s < l.len - 18; n++) {
-    let neu; do neu = Math.floor(rnd() * 3) - 1; while (neu === spur); if (Math.abs(neu - spur) > 1 && rnd() < .6) neu = 0; spur = neu; const X = spur * 2;
+    let neu; do neu = Math.floor(rnd() * 3) - 1; while (neu === spur); if (Math.abs(neu - spur) > 1 && rnd() < .6) neu = 0; spur = neu; const X = spur * BAHN;
     if (l.gap && n % l.gap === l.gap - 1) {
       let h; do h = Math.floor(rnd() * 3) - 1; while (h === spur);
       const art = l.art[Math.floor(n / l.gap) % l.art.length];
-      if (art === 'l') { const q = spur || (rnd() < .5 ? 1 : -1); add('l', -q * 1.3, s + 2, { lauf: rnd() * 6 }); add('a', q * 2.1, s + .5); add('a', q * 2.1, s + 6); }
-      else { add(art, h * 2, s + 2); add('a', X, s + .5); add('a', X, s + 6); }
+      if (art === 'l') { const q = spur || (rnd() < .5 ? 1 : -1); add('l', -q * 1.9, s + 2, { lauf: rnd() * 6 }); add('a', q * BAHN, s + .5); add('a', q * BAHN, s + 6); }
+      else { add(art, h * BAHN, s + 2); add('a', X, s + .5); add('a', X, s + 6); }
       s += 18;
     } else if (rnd() < l.star || n === 2) { add('a', X, s); add('t', X, s + 4); s += 13; }
     else if (rnd() < .35) { for (let k = 0; k < 5; k++) add('a', Math.sin(k / 4 * Math.PI) * -X || X, s + k * 3); s += 21; }
@@ -113,7 +114,7 @@ function strecke(i) { // Reihen von Äpfeln, Sternen und Hindernissen. Es bleibt
   }
   add('z', 0, l.len);
 }
-const zeig = s => { state = s; for (const i of ['menu', 'win', 'pause']) $(i).hidden = i !== s; $('hud').hidden = $('pad').hidden = !(s === 'play' || s === 'pause' || s === 'fin'); $('pad').style.visibility = s === 'fin' ? 'hidden' : ''; if (s !== 'play') { griff.clear(); tasten.clear(); knopf(); } };
+const zeig = s => { state = s; $('fs').hidden = s === 'win'; for (const i of ['menu', 'win', 'pause']) $(i).hidden = i !== s; $('hud').hidden = $('pad').hidden = !(s === 'play' || s === 'pause' || s === 'fin'); $('pad').style.visibility = s === 'fin' ? 'hidden' : ''; if (s !== 'play') { griff.clear(); tasten.clear(); knopf(); } };
 function menu() {
   strecke(lv); for (const o of items) S.remove(o.m); items = []; farben(lv); dist = 0; x = vx = 0; v = 0; zeig('menu'); TON.music(0);
   $('lvs').innerHTML = LEVEL.map((l, i) => `<button class="lv" data-i="${i}" aria-label="Level ${i + 1}: ${l.name}">${i + 1}${i in best ? '<svg viewBox="0 0 48 48"><use href="#star"/></svg>' : ''}</button>`).join('');
@@ -136,8 +137,8 @@ function step(dt) {
   const ziel = state === 'play' ? l.v * (slow > 0 ? .4 : 1) : state === 'menu' ? 5 : fin < 1.3 && state === 'fin' ? 4 : 0;
   v += (ziel - v) * Math.min(1, dt * (state === 'play' ? 2.6 : 1.8));
   const d = state === 'play' ? lenk() || (impuls > 0 ? impDir : 0) : 0;
-  vx += (d * 5.6 - vx) * Math.min(1, dt * 11); if (state === 'fin') vx = -x * 1.6;
-  x += vx * dt; if (Math.abs(x) > 2.35) { x = Math.sign(x) * 2.35; vx = 0; }
+  vx += (d * 7 - vx) * Math.min(1, dt * 11); if (state === 'fin') vx = -x * 1.6;
+  x += vx * dt; if (Math.abs(x) > RAND) { x = Math.sign(x) * RAND; vx = 0; }
   if (d) side = d;
   const ds = v * dt; dist += ds; weg += ds;
   for (const o of welt) { o.position.z += ds; if (o.position.z > VORN + 4) o.position.z -= LOOP; }
@@ -157,7 +158,7 @@ function step(dt) {
         o.weg = 2; S.remove(o.m); hop = .38;
         if (o.art === 'a') { apples++; kette = kette > 0 ? kette : 0; TON.apple(apples); spruh(o.x, 1.2, z, 7, ['#ff5a66', '#58b14a', '#fff']); zahl('pa'); }
         else { stars++; TON.star(); spruh(o.x, 1.6, z, 18, ['#ffc928', '#fff2a8', '#fff'], 6); zahl('ps'); }
-      } else if ('skl'.includes(o.art) && dx < 1.1 && z > -2 && z < 1) { // Anstossen: wackeln und weiter, niemand verliert
+      } else if ('skl'.includes(o.art) && dx < 1.05 && z > -2 && z < 1) { // Anstossen: wackeln und weiter, niemand verliert
         o.weg = 1; o.t = 0; o.kx = (o.x >= x ? 1 : -1) * 5; slow = .9; wob = .9; TON.bump(); spruh(o.x, 1.2, z, 16, ['#fff', '#e8f2ff']);
       }
     }
@@ -181,10 +182,10 @@ function step(dt) {
 
   // Kamera: hinter dem Auto, im Menü und am Ziel von vorn
   camT += ((vorne ? 1 : 0) - camT) * Math.min(1, dt * (ruhig ? 30 : 2.4)); const q = camT * camT * (3 - 2 * camT), hoch = cam.aspect < 1;
-  const ax = x * .35 - .3, ay = 6.7, az = 10, a = q * 2.8, r = 10 - q * 2.2;
-  cam.position.set(ax * (1 - q) + Math.sin(a) * r * q + x * q, ay + (3 - ay) * q, az * (1 - q) + Math.cos(a) * r * q);
+  const ax = x * .35 - .3, ay = 7.3, az = 10.4, a = q * 2.8, r = 10.4 - q * 4;
+  cam.position.set(ax * (1 - q) + Math.sin(a) * r * q + x * q, ay + (2.5 - ay) * q, az * (1 - q) + Math.cos(a) * r * q);
   // Seitlich versetzt, damit der Vogel neben Menü oder Karte steht
-  look.set((x * .45 + .1) * (1 - q) + x * q, 1.9 + .4 * q, -5 * (1 - q)); cam.lookAt(look);
+  look.set((x * .45 + .1) * (1 - q) + x * q, 1.5 + .2 * q, -5.5 * (1 - q)); cam.lookAt(look);
   if (q > .002) { const w = innerWidth, h = innerHeight, k = q * (state === 'menu' ? -.2 : .2); cam.setViewOffset(w, h, hoch ? 0 : k * w, hoch ? k * h : 0, w, h); } else if (cam.view?.enabled) cam.clearViewOffset();
 }
 const look = new T.Vector3();
@@ -202,9 +203,18 @@ for (const t of ['contextmenu', 'gesturestart', 'dblclick']) addEventListener(t,
 addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 for (const t of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(t, () => TON.unlock(), { passive: true });
 
-async function voll() { if (!matchMedia('(pointer:coarse)').matches || document.fullscreenElement) return; try { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); await screen.orientation.lock('landscape'); } catch {} }
-$('play').onclick = () => { voll(); const i = LEVEL.findIndex((_, i) => !(i in best)); start(i < 0 ? 0 : i); };
-$('lvs').onclick = e => { const b = e.target.closest('.lv'); if (b) { voll(); start(+b.dataset.i); } };
+const vollAn = () => document.fullscreenElement || document.webkitFullscreenElement;
+async function voll() { // muss direkt aus einem Tippen kommen; iPhones erlauben es Webseiten nicht
+  if (vollAn()) return true;
+  const e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen;
+  try { await f.call(e, { navigationUI: 'hide' }); } catch { return false; }
+  try { await screen.orientation.lock('landscape'); } catch {}
+  return true;
+}
+const handy = matchMedia('(pointer:coarse)').matches;
+$('fs').onclick = async () => { if (vollAn()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (!await voll()) { $('fsn').hidden = false; setTimeout(() => $('fsn').hidden = true, 5000); } };
+$('play').onclick = () => { if (handy) voll(); const i = LEVEL.findIndex((_, i) => !(i in best)); start(i < 0 ? 0 : i); };
+$('lvs').onclick = e => { const b = e.target.closest('.lv'); if (b) { if (handy) voll(); start(+b.dataset.i); } };
 $('next').onclick = () => lv + 1 < LEVEL.length ? start(lv + 1) : menu();
 $('again').onclick = () => start(lv); $('home').onclick = $('home2').onclick = menu;
 $('pz').onclick = () => { if (state === 'play') { TON.stop(); zeig('pause'); } }; $('res').onclick = () => { zeig('play'); TON.music(LEVEL[lv].lied); };
@@ -215,11 +225,13 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { TON
 let egal = false; $('any').onclick = () => { egal = true; mass(); };
 let quer = true;
 function mass() {
-  const w = innerWidth, h = innerHeight; if (!w || !h) return; R.setPixelRatio(pr); R.setSize(w, h); cam.aspect = w / h;
+  const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight; if (!w || !h) return; R.setPixelRatio(pr); R.setSize(w, h, false); cam.aspect = w / h;
   cam.fov = Math.min(82, Math.max(46, 2 * Math.atan(Math.tan(.6) / cam.aspect) * 180 / Math.PI)); cam.updateProjectionMatrix();
   quer = egal || w > h || !matchMedia('(pointer:coarse)').matches; $('turn').hidden = quer;
 }
-addEventListener('resize', mass); mass();
+// Beim Drehen melden manche Handys die neue Grösse verspätet, daher mehrfach nachmessen
+for (const t of ['resize', 'orientationchange', 'fullscreenchange', 'webkitfullscreenchange']) addEventListener(t, () => { mass(); setTimeout(mass, 250); setTimeout(mass, 800); });
+new ResizeObserver(() => mass()).observe(document.documentElement); mass();
 
 // ---------- Schleife; wird bei langsamen Geräten stufenweise sparsamer ----------
 let last = 0, sum = 0, cnt = 0;
